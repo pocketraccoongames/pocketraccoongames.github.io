@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy – Deduxo</title>
+<link rel="icon" href="mapache.png">
+<style>
+*{box-sizing:border-box}
+[data-lang="en"] .es,[data-lang="es"] .en{display:none}
+body{font-family:ui-rounded,"Trebuchet MS","Segoe UI",sans-serif;background:#fffbf2;color:#2e2622;line-height:1.65;font-size:18px;margin:0}
+nav{background:#ffd13b;border-bottom:8px solid #3f6c9b;padding:16px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+nav a{color:#2e2622;font-weight:700}
+.lang{display:flex;gap:8px}
+.lang button{font:inherit;font-size:16px;font-weight:700;color:#2e2622;background:transparent;border:2px solid #2e2622;border-radius:99px;padding:6px 16px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:#2e2622;color:#ffd13b}
+article{max-width:720px;margin:0 auto;padding:36px 20px 60px}
+h1{font-size:34px;line-height:1.2;margin:0 0 6px}
+h2{font-size:22px;margin:28px 0 4px}
+p{margin:0}
+article a{color:#2f5580}
+a:focus-visible,button:focus-visible{outline:3px solid #c93a31;outline-offset:3px}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html">Pocket Raccoon Games</a>
+  <div class="lang">
+    <button type="button" data-set="en" aria-pressed="true">English</button>
+    <button type="button" data-set="es" aria-pressed="false">Español</button>
+  </div>
+</nav>
+
+<article class="en">
+<h1>Privacy policy – Deduxo</h1>
+<p>Last updated: December 27, 2026</p>
+<h2>About this policy</h2>
+<p>Deduxo is a game by Pocket Raccoon Games. This policy explains how the game handles information.</p>
+<h2>Data we collect</h2>
+<p>Deduxo does not collect, send or share personal data. It has no accounts, no ads and no analytics tools, and it works without an Internet connection.</p>
+<h2>Data stored on your device</h2>
+<p>Your progress, settings, statistics and the detective name you choose are saved only on your device. We cannot see them.</p>
+<h2>Backups</h2>
+<p>If backups are enabled on your device, Android may save the game's data in your own Google account so it can be restored later. Google manages this service under its own privacy policy. We have no access to those backups.</p>
+<h2>How to delete your data</h2>
+<p>You can delete all game data by clearing the app's storage in your device settings or by uninstalling the game. If you use Android backups, you can manage them in your Google account.</p>
+<h2>Permissions</h2>
+<p>Deduxo only uses the vibration permission, which you can turn off in the game's settings.</p>
+<h2>Children</h2>
+<p>Deduxo is not directed at children, and we do not knowingly collect data from anyone.</p>
+<h2>Changes</h2>
+<p>If this policy changes, we will publish the new version on this page.</p>
+<h2>Contact</h2>
+<p><a href="mailto:TU_CORREO">TU_CORREO</a></p>
+</article>
+
+<article class="es" lang="es">
+<h1>Política de privacidad – Deduxo</h1>
+<p>Última actualización: 27 de diciembre de 2026</p>
+<h2>Sobre esta política</h2>
+<p>Deduxo es un juego de Pocket Raccoon Games. Esta política explica cómo trata el juego la información.</p>
+<h2>Datos que recogemos</h2>
+<p>Deduxo no recoge, envía ni comparte datos personales. No tiene cuentas, anuncios ni herramientas de análisis, y funciona sin conexión a Internet.</p>
+<h2>Datos guardados en tu dispositivo</h2>
+<p>Tu progreso, tus ajustes, tus estadísticas y el nombre de detective que elijas se guardan solo en tu dispositivo. Nosotros no podemos verlos.</p>
+<h2>Copias de seguridad</h2>
+<p>Si tienes activadas las copias de seguridad en tu dispositivo, Android puede guardar los datos del juego en tu propia cuenta de Google para poder restaurarlos. Google gestiona ese servicio según su propia política de privacidad. Nosotros no tenemos acceso a esas copias.</p>
+<h2>Cómo borrar tus datos</h2>
+<p>Puedes borrar todos los datos del juego desde los ajustes de tu dispositivo, borrando el almacenamiento de la app, o desinstalando el juego. Si usas las copias de Android, puedes gestionarlas en tu cuenta de Google.</p>
+<h2>Permisos</h2>
+<p>Deduxo solo usa el permiso de vibración, que puedes desactivar en los ajustes del juego.</p>
+<h2>Menores</h2>
+<p>Deduxo no está dirigido a niños y no recogemos conscientemente datos de nadie.</p>
+<h2>Cambios</h2>
+<p>Si esta política cambia, publicaremos la nueva versión en esta página.</p>
+<h2>Contacto</h2>
+<p><a href="mailto:pocketraccoongames@gmail.com">pocketraccoongames@gmail.com</a></p>
+</article>
+
+<script>
+var root = document.documentElement;
+function setLang(code) {
+  root.lang = code;
+  root.dataset.lang = code;
+  document.querySelectorAll("[data-set]").forEach(function (b) {
+    b.setAttribute("aria-pressed", String(b.dataset.set === code));
+  });
+  try { localStorage.setItem("lang", code); } catch (e) {}
+}
+document.querySelectorAll("[data-set]").forEach(function (b) {
+  b.addEventListener("click", function () { setLang(b.dataset.set); });
+});
+try { if (localStorage.getItem("lang") === "es") setLang("es"); } catch (e) {}
+</script>
+</body>
+</html>
