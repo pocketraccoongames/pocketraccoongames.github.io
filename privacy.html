@@ -90,7 +90,9 @@ function setLang(code) {
 document.querySelectorAll("[data-set]").forEach(function (b) {
   b.addEventListener("click", function () { setLang(b.dataset.set); });
 });
-try { if (localStorage.getItem("lang") === "es") setLang("es"); } catch (e) {}
+var wanted = new URLSearchParams(location.search).get("lang");
+try { wanted = wanted || localStorage.getItem("lang"); } catch (e) {}
+setLang(wanted === "es" ? "es" : "en");
 </script>
 </body>
 </html>
