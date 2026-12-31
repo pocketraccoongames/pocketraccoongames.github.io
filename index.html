@@ -39,6 +39,22 @@ li{background:#2f5580;border-radius:99px;padding:6px 18px}
 a{color:#ffd13b}
 a:focus-visible,button:focus-visible{outline:3px solid #c93a31;outline-offset:3px}
 footer{text-align:center;padding:0 20px 40px;font-size:16px}
+.title{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.title img{width:88px;height:88px;border-radius:20px}
+.title h2{margin:0}
+.faq{margin-top:48px}
+.faq details{padding:12px 0}
+.faq details + details{border-top:2px dashed #e8b75c}
+.faq summary{font-weight:700;cursor:pointer}
+.faq details p{margin-top:8px;max-width:60ch}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq details{interpolate-size:allow-keywords}
+.faq details::details-content{height:0;overflow:hidden;transition:height .35s ease,content-visibility .35s allow-discrete}
+.faq details[open]::details-content{height:auto}
+.faq details[open] p{animation:answer .35s ease}
+@keyframes answer{from{opacity:0;transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.faq details::details-content{transition:none}.faq details[open] p{animation:none}}
 </style>
 </head>
 <body>
@@ -55,7 +71,10 @@ footer{text-align:center;padding:0 20px 40px;font-size:16px}
 <main>
   <div class="stitch">
     <section class="game">
-      <h2>Deduxo</h2>
+      <div class="title">
+        <img src="icono_512.png" alt="Deduxo" onerror="this.remove()">
+        <h2>Deduxo</h2>
+      </div>
       <div class="en">
         <p>A logic puzzle game about solving mysteries. Read the clues, place every suspect on the board and find out who did it. Every case has one single solution, so you never need to guess.</p>
         <ul>
@@ -72,6 +91,7 @@ footer{text-align:center;padding:0 20px 40px;font-size:16px}
         </ul>
         <span class="soon">Próximamente en Google Play</span>
       </div>
+
       <div class="shots en">
         <img src="captura1_en.png" alt="Deduxo home screen" onerror="this.remove()">
         <img src="captura2_en.png" alt="A Deduxo case in progress" onerror="this.remove()">
@@ -81,6 +101,24 @@ footer{text-align:center;padding:0 20px 40px;font-size:16px}
         <img src="captura1_es.png" alt="Portada de Deduxo" onerror="this.remove()">
         <img src="captura2_es.png" alt="Un caso de Deduxo a medias" onerror="this.remove()">
         <img src="captura3_es.png" alt="Calendario del caso del día" onerror="this.remove()">
+      </div>
+    </section>
+    <section class="faq">
+      <div class="en">
+        <h2>Frequently asked questions</h2>
+        <details><summary>Is it free?</summary><p>Yes, Deduxo is free.</p></details>
+        <details><summary>Which languages is it in?</summary><p>English, French, German, Indonesian, Italian, Portuguese (Brazil), Spanish and Turkish.</p></details>
+        <details><summary>Do I need to create an account?</summary><p>No, you don’t need an account.</p></details>
+        <details><summary>Are there achievements?</summary><p>Yes, and you also earn experience as you solve cases.</p></details>
+        <details><summary>Can I suggest ideas?</summary><p>Of course! Send your ideas for cases, places or characters to <a href="mailto:pocketraccoongames@gmail.com">pocketraccoongames@gmail.com</a>.</p></details>
+      </div>
+      <div class="es" lang="es">
+        <h2>Preguntas frecuentes</h2>
+        <details><summary>¿Es gratis?</summary><p>Sí, Deduxo es gratis.</p></details>
+        <details><summary>¿En qué idiomas está?</summary><p>Alemán, español, francés, indonesio, inglés, italiano, portugués (Brasil) y turco.</p></details>
+        <details><summary>¿Necesito crear una cuenta?</summary><p>No, no hace falta ninguna cuenta.</p></details>
+        <details><summary>¿Hay logros?</summary><p>Sí, y además ganas experiencia a medida que resuelves casos.</p></details>
+        <details><summary>¿Puedo proponer ideas?</summary><p>¡Claro! Envíanos tus ideas de casos, lugares o personajes a <a href="mailto:pocketraccoongames@gmail.com">pocketraccoongames@gmail.com</a>.</p></details>
       </div>
     </section>
     <section class="contact">
@@ -109,6 +147,7 @@ document.querySelectorAll("[data-set]").forEach(function (b) {
   b.addEventListener("click", function () { setLang(b.dataset.set); });
 });
 try { if (localStorage.getItem("lang") === "es") setLang("es"); } catch (e) {}
+
 </script>
 </body>
 </html>
