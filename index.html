@@ -304,6 +304,11 @@ function setLang(code) {
   if (!T[code]) code = "en";
   document.documentElement.lang = code;
   select.value = code;
+  // ancho del desplegable según el idioma elegido
+  var pen = document.createElement("canvas").getContext("2d");
+  var st = getComputedStyle(select);
+  pen.font = st.fontWeight + " " + st.fontSize + " " + st.fontFamily;
+  select.style.width = Math.ceil(pen.measureText(select.options[select.selectedIndex].text).width) + 60 + "px";
   document.querySelectorAll("[data-t]").forEach(function (el) {
     el.innerHTML = T[code][el.dataset.t];
   });

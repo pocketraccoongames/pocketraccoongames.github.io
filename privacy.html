@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,31 +7,26 @@
 <link rel="icon" href="mapache.png">
 <style>
 *{box-sizing:border-box}
-[data-lang="en"] .es,[data-lang="es"] .en{display:none}
 body{font-family:ui-rounded,"Trebuchet MS","Segoe UI",sans-serif;background:#fffbf2;color:#2e2622;line-height:1.65;font-size:18px;margin:0}
 nav{background:#ffd13b;border-bottom:8px solid #3f6c9b;padding:16px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-nav a{color:#2e2622;font-weight:700}
-.lang{display:flex;gap:8px}
-.lang button{font:inherit;font-size:16px;font-weight:700;color:#2e2622;background:transparent;border:2px solid #2e2622;border-radius:99px;padding:6px 16px;cursor:pointer}
-.lang button[aria-pressed="true"]{background:#2e2622;color:#ffd13b}
+nav a{font-size:16px;font-weight:700;color:#2e2622;text-decoration:none;border:2px solid #2e2622;border-radius:99px;padding:6px 14px}
+nav a:hover{background:#2e2622;color:#ffd13b}
+select{font:inherit;font-size:16px;font-weight:700;color:#2e2622;background:#ffd13b;border:2px solid #2e2622;border-radius:99px;padding:6px 14px;cursor:pointer}
 article{max-width:720px;margin:0 auto;padding:36px 20px 60px}
 h1{font-size:34px;line-height:1.2;margin:0 0 6px}
 h2{font-size:22px;margin:28px 0 4px}
 p{margin:0}
-article a{color:#2f5580}
-a:focus-visible,button:focus-visible{outline:3px solid #c93a31;outline-offset:3px}
+article a{color:#2f5580;overflow-wrap:anywhere}
+a:focus-visible,select:focus-visible{outline:3px solid #c93a31;outline-offset:3px}
 </style>
 </head>
 <body>
 <nav>
-  <a href="index.html">Pocket Raccoon Games</a>
-  <div class="lang">
-    <button type="button" data-set="en" aria-pressed="true">English</button>
-    <button type="button" data-set="es" aria-pressed="false">Español</button>
-  </div>
+  <a id="home" href="index.html">← Home</a>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="pt-BR">Português (Brasil)</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="id">Bahasa Indonesia</option><option value="it">Italiano</option><option value="tr">Türkçe</option></select>
 </nav>
 
-<article class="en">
+<article data-l="en" lang="en" hidden>
 <h1>Privacy policy – Deduxo</h1>
 <p>Last updated: December 27, 2026</p>
 <h2>About this policy</h2>
@@ -54,7 +49,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #c93a31;outline-offset:3p
 <p><a href="mailto:pocketraccoongames@gmail.com">pocketraccoongames@gmail.com</a></p>
 </article>
 
-<article class="es" lang="es">
+<article data-l="es" lang="es" hidden>
 <h1>Política de privacidad – Deduxo</h1>
 <p>Última actualización: 27 de diciembre de 2026</p>
 <h2>Sobre esta política</h2>
@@ -77,22 +72,173 @@ a:focus-visible,button:focus-visible{outline:3px solid #c93a31;outline-offset:3p
 <p><a href="mailto:pocketraccoongames@gmail.com">pocketraccoongames@gmail.com</a></p>
 </article>
 
+<article data-l="pt-BR" lang="pt-BR" hidden>
+<h1>Política de privacidade – Deduxo</h1>
+<p>Última atualização: 27 de dezembro de 2026</p>
+<h2>Sobre esta política</h2>
+<p>Deduxo é um jogo da Pocket Raccoon Games. Esta política explica como o jogo trata as informações.</p>
+<h2>Dados que coletamos</h2>
+<p>O Deduxo não coleta, envia nem compartilha dados pessoais. Não tem contas, anúncios nem ferramentas de análise, e funciona sem conexão com a Internet.</p>
+<h2>Dados salvos no seu aparelho</h2>
+<p>Seu progresso, ajustes, estatísticas e o nome de detetive que você escolher são salvos apenas no seu aparelho. Não podemos vê-los.</p>
+<h2>Backups</h2>
+<p>Se o backup estiver ativado no seu aparelho, o Android pode salvar os dados do jogo na sua própria conta Google para restaurá-los depois. O Google administra esse serviço de acordo com a própria política de privacidade. Não temos acesso a esses backups.</p>
+<h2>Como apagar seus dados</h2>
+<p>Você pode apagar todos os dados do jogo limpando o armazenamento do app nas configurações do aparelho ou desinstalando o jogo. Se usar o backup do Android, pode gerenciá-lo na sua conta Google.</p>
+<h2>Permissões</h2>
+<p>O Deduxo usa apenas a permissão de vibração, que você pode desativar nos ajustes do jogo.</p>
+<h2>Crianças</h2>
+<p>O Deduxo não é direcionado a crianças, e não coletamos conscientemente dados de ninguém.</p>
+<h2>Alterações</h2>
+<p>Se esta política mudar, publicaremos a nova versão nesta página.</p>
+<h2>Contato</h2>
+<p><a href="mailto:pocketraccoongames@gmail.com">pocketraccoongames@gmail.com</a></p>
+</article>
+
+<article data-l="de" lang="de" hidden>
+<h1>Datenschutzerklärung – Deduxo</h1>
+<p>Letzte Aktualisierung: 27. Dezember 2026</p>
+<h2>Über diese Erklärung</h2>
+<p>Deduxo ist ein Spiel von Pocket Raccoon Games. Diese Erklärung beschreibt, wie das Spiel mit Informationen umgeht.</p>
+<h2>Daten, die wir erheben</h2>
+<p>Deduxo erhebt, sendet und teilt keine personenbezogenen Daten. Es gibt keine Konten, keine Werbung und keine Analysetools, und das Spiel funktioniert ohne Internetverbindung.</p>
+<h2>Auf deinem Gerät gespeicherte Daten</h2>
+<p>Dein Fortschritt, deine Einstellungen, Statistiken und der gewählte Detektivname werden nur auf deinem Gerät gespeichert. Wir können sie nicht einsehen.</p>
+<h2>Sicherungen</h2>
+<p>Wenn auf deinem Gerät Sicherungen aktiviert sind, kann Android die Spieldaten in deinem eigenen Google-Konto speichern, um sie später wiederherzustellen. Google betreibt diesen Dienst nach seiner eigenen Datenschutzerklärung. Wir haben keinen Zugriff auf diese Sicherungen.</p>
+<h2>So löschst du deine Daten</h2>
+<p>Du kannst alle Spieldaten löschen, indem du in den Geräteeinstellungen den Speicher der App leerst oder das Spiel deinstallierst. Android-Sicherungen kannst du in deinem Google-Konto verwalten.</p>
+<h2>Berechtigungen</h2>
+<p>Deduxo nutzt nur die Vibrationsberechtigung. Die Vibration kannst du in den Spieleinstellungen ausschalten.</p>
+<h2>Kinder</h2>
+<p>Deduxo richtet sich nicht an Kinder, und wir erheben wissentlich von niemandem Daten.</p>
+<h2>Änderungen</h2>
+<p>Wenn sich diese Erklärung ändert, veröffentlichen wir die neue Fassung auf dieser Seite.</p>
+<h2>Kontakt</h2>
+<p><a href="mailto:pocketraccoongames@gmail.com">pocketraccoongames@gmail.com</a></p>
+</article>
+
+<article data-l="fr" lang="fr" hidden>
+<h1>Politique de confidentialité – Deduxo</h1>
+<p>Dernière mise à jour : 27 décembre 2026</p>
+<h2>À propos de cette politique</h2>
+<p>Deduxo est un jeu de Pocket Raccoon Games. Cette politique explique comment le jeu traite les informations.</p>
+<h2>Données que nous collectons</h2>
+<p>Deduxo ne collecte, n’envoie et ne partage aucune donnée personnelle. Il n’a ni comptes, ni publicités, ni outils d’analyse, et fonctionne sans connexion Internet.</p>
+<h2>Données enregistrées sur votre appareil</h2>
+<p>Votre progression, vos réglages, vos statistiques et le nom de détective choisi sont enregistrés uniquement sur votre appareil. Nous ne pouvons pas les voir.</p>
+<h2>Sauvegardes</h2>
+<p>Si les sauvegardes sont activées sur votre appareil, Android peut enregistrer les données du jeu dans votre propre compte Google pour les restaurer plus tard. Google gère ce service selon sa propre politique de confidentialité. Nous n’avons pas accès à ces sauvegardes.</p>
+<h2>Comment supprimer vos données</h2>
+<p>Vous pouvez supprimer toutes les données du jeu en effaçant le stockage de l’application dans les réglages de l’appareil ou en désinstallant le jeu. Les sauvegardes Android se gèrent dans votre compte Google.</p>
+<h2>Autorisations</h2>
+<p>Deduxo utilise uniquement l’autorisation de vibration, que vous pouvez désactiver dans les réglages du jeu.</p>
+<h2>Enfants</h2>
+<p>Deduxo ne s’adresse pas aux enfants, et nous ne collectons sciemment de données sur personne.</p>
+<h2>Modifications</h2>
+<p>Si cette politique change, nous publierons la nouvelle version sur cette page.</p>
+<h2>Contact</h2>
+<p><a href="mailto:pocketraccoongames@gmail.com">pocketraccoongames@gmail.com</a></p>
+</article>
+
+<article data-l="id" lang="id" hidden>
+<h1>Kebijakan privasi – Deduxo</h1>
+<p>Terakhir diperbarui: 27 Desember 2026</p>
+<h2>Tentang kebijakan ini</h2>
+<p>Deduxo adalah permainan dari Pocket Raccoon Games. Kebijakan ini menjelaskan cara permainan menangani informasi.</p>
+<h2>Data yang kami kumpulkan</h2>
+<p>Deduxo tidak mengumpulkan, mengirim, atau membagikan data pribadi. Tidak ada akun, iklan, atau alat analitik, dan permainan berjalan tanpa koneksi Internet.</p>
+<h2>Data yang disimpan di perangkat Anda</h2>
+<p>Kemajuan, pengaturan, statistik, dan nama detektif pilihan Anda hanya disimpan di perangkat Anda. Kami tidak dapat melihatnya.</p>
+<h2>Cadangan</h2>
+<p>Jika pencadangan aktif di perangkat Anda, Android dapat menyimpan data permainan di akun Google Anda sendiri agar bisa dipulihkan nanti. Google mengelola layanan ini sesuai kebijakan privasinya. Kami tidak memiliki akses ke cadangan tersebut.</p>
+<h2>Cara menghapus data Anda</h2>
+<p>Anda dapat menghapus semua data permainan dengan mengosongkan penyimpanan aplikasi di pengaturan perangkat atau mencopot permainan. Cadangan Android dapat dikelola di akun Google Anda.</p>
+<h2>Izin</h2>
+<p>Deduxo hanya menggunakan izin getar, yang dapat Anda matikan di pengaturan permainan.</p>
+<h2>Anak-anak</h2>
+<p>Deduxo tidak ditujukan untuk anak-anak, dan kami tidak dengan sengaja mengumpulkan data dari siapa pun.</p>
+<h2>Perubahan</h2>
+<p>Jika kebijakan ini berubah, kami akan menerbitkan versi baru di halaman ini.</p>
+<h2>Kontak</h2>
+<p><a href="mailto:pocketraccoongames@gmail.com">pocketraccoongames@gmail.com</a></p>
+</article>
+
+<article data-l="it" lang="it" hidden>
+<h1>Informativa sulla privacy – Deduxo</h1>
+<p>Ultimo aggiornamento: 27 dicembre 2026</p>
+<h2>Informazioni su questa informativa</h2>
+<p>Deduxo è un gioco di Pocket Raccoon Games. Questa informativa spiega come il gioco tratta le informazioni.</p>
+<h2>Dati che raccogliamo</h2>
+<p>Deduxo non raccoglie, non invia e non condivide dati personali. Non ha account, pubblicità né strumenti di analisi, e funziona senza connessione a Internet.</p>
+<h2>Dati salvati sul tuo dispositivo</h2>
+<p>I progressi, le impostazioni, le statistiche e il nome da detective che scegli sono salvati solo sul tuo dispositivo. Non possiamo vederli.</p>
+<h2>Backup</h2>
+<p>Se sul dispositivo è attivo il backup, Android può salvare i dati del gioco nel tuo account Google per ripristinarli in seguito. Google gestisce questo servizio secondo la propria informativa sulla privacy. Non abbiamo accesso a questi backup.</p>
+<h2>Come cancellare i tuoi dati</h2>
+<p>Puoi cancellare tutti i dati del gioco svuotando lo spazio di archiviazione dell’app nelle impostazioni del dispositivo o disinstallando il gioco. I backup di Android si gestiscono nel tuo account Google.</p>
+<h2>Autorizzazioni</h2>
+<p>Deduxo usa solo l’autorizzazione per la vibrazione, che puoi disattivare nelle impostazioni del gioco.</p>
+<h2>Bambini</h2>
+<p>Deduxo non è rivolto ai bambini e non raccogliamo consapevolmente dati di nessuno.</p>
+<h2>Modifiche</h2>
+<p>Se questa informativa cambia, pubblicheremo la nuova versione in questa pagina.</p>
+<h2>Contatti</h2>
+<p><a href="mailto:pocketraccoongames@gmail.com">pocketraccoongames@gmail.com</a></p>
+</article>
+
+<article data-l="tr" lang="tr" hidden>
+<h1>Gizlilik politikası – Deduxo</h1>
+<p>Son güncelleme: 27 Aralık 2026</p>
+<h2>Bu politika hakkında</h2>
+<p>Deduxo, Pocket Raccoon Games tarafından yapılan bir oyundur. Bu politika, oyunun bilgileri nasıl işlediğini açıklar.</p>
+<h2>Topladığımız veriler</h2>
+<p>Deduxo kişisel veri toplamaz, göndermez veya paylaşmaz. Hesap, reklam ve analiz aracı yoktur ve İnternet bağlantısı olmadan çalışır.</p>
+<h2>Cihazınızda saklanan veriler</h2>
+<p>İlerlemeniz, ayarlarınız, istatistikleriniz ve seçtiğiniz dedektif adı yalnızca cihazınızda saklanır. Bunları göremeyiz.</p>
+<h2>Yedeklemeler</h2>
+<p>Cihazınızda yedekleme açıksa Android, oyun verilerini daha sonra geri yüklemek üzere kendi Google hesabınıza kaydedebilir. Google bu hizmeti kendi gizlilik politikasına göre yönetir. Bu yedeklere erişimimiz yoktur.</p>
+<h2>Verilerinizi nasıl silersiniz</h2>
+<p>Cihaz ayarlarından uygulamanın depolama alanını temizleyerek veya oyunu kaldırarak tüm oyun verilerini silebilirsiniz. Android yedeklerini Google hesabınızdan yönetebilirsiniz.</p>
+<h2>İzinler</h2>
+<p>Deduxo yalnızca titreşim iznini kullanır; titreşimi oyun ayarlarından kapatabilirsiniz.</p>
+<h2>Çocuklar</h2>
+<p>Deduxo çocuklara yönelik değildir ve kimseden bilerek veri toplamayız.</p>
+<h2>Değişiklikler</h2>
+<p>Bu politika değişirse yeni sürümü bu sayfada yayımlayacağız.</p>
+<h2>İletişim</h2>
+<p><a href="mailto:pocketraccoongames@gmail.com">pocketraccoongames@gmail.com</a></p>
+</article>
+
 <script>
-var root = document.documentElement;
-function setLang(code) {
-  root.lang = code;
-  root.dataset.lang = code;
-  document.querySelectorAll("[data-set]").forEach(function (b) {
-    b.setAttribute("aria-pressed", String(b.dataset.set === code));
-  });
-  try { localStorage.setItem("lang", code); } catch (e) {}
+var select = document.getElementById("lang");
+var codes = Array.prototype.map.call(select.options, function (o) { return o.value; });
+function match(code) {
+  var start = String(code || "").slice(0, 2).toLowerCase();
+  return codes.filter(function (c) { return c.slice(0, 2) === start; })[0] || "en";
 }
-document.querySelectorAll("[data-set]").forEach(function (b) {
-  b.addEventListener("click", function () { setLang(b.dataset.set); });
+function show(code) {
+  document.documentElement.lang = code;
+  select.value = code;
+  // ancho del desplegable según el idioma elegido
+  var pen = document.createElement("canvas").getContext("2d");
+  var st = getComputedStyle(select);
+  pen.font = st.fontWeight + " " + st.fontSize + " " + st.fontFamily;
+  select.style.width = Math.ceil(pen.measureText(select.options[select.selectedIndex].text).width) + 60 + "px";
+  var home = {en:"Home",es:"Inicio","pt-BR":"Início",de:"Startseite",fr:"Accueil",id:"Beranda",it:"Home",tr:"Ana sayfa"};
+  document.getElementById("home").textContent = "← " + home[code];
+  document.querySelectorAll("[data-l]").forEach(function (a) {
+    a.hidden = a.dataset.l !== code;
+    if (!a.hidden) document.title = a.querySelector("h1").textContent;
+  });
+}
+select.addEventListener("change", function () {
+  show(select.value);
+  try { localStorage.setItem("lang", select.value); } catch (e) {}
 });
 var wanted = new URLSearchParams(location.search).get("lang");
 try { wanted = wanted || localStorage.getItem("lang"); } catch (e) {}
-setLang(wanted === "es" ? "es" : "en");
+show(match(wanted));
 </script>
 </body>
 </html>
