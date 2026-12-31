@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,11 +16,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box;margin:0}
-[data-lang="en"] .es,[data-lang="es"] .en{display:none}
 body{font-family:ui-rounded,"Trebuchet MS","Segoe UI",sans-serif;color:#fff;background:#3f6c9b;line-height:1.6;font-size:18px}
 .lang{display:flex;justify-content:flex-end;gap:8px;max-width:1100px;margin:0 auto}
-.lang button{font:inherit;font-size:16px;font-weight:700;color:#2e2622;background:transparent;border:2px solid #2e2622;border-radius:99px;padding:6px 16px;cursor:pointer}
-.lang button[aria-pressed="true"]{background:#2e2622;color:#ffd13b}
 header{background:#ffd13b;color:#2e2622;text-align:center;padding:18px 20px 0}
 h1{font-size:clamp(36px,8vw,68px);line-height:1.05;letter-spacing:-1px;margin-top:28px}
 header p{font-size:clamp(18px,3vw,23px);margin-top:12px}
@@ -55,17 +52,14 @@ footer{text-align:center;padding:0 20px 40px;font-size:16px}
 .faq details[open] p{animation:answer .35s ease}
 @keyframes answer{from{opacity:0;transform:translateY(-8px)}}
 @media (prefers-reduced-motion:reduce){.faq details::details-content{transition:none}.faq details[open] p{animation:none}}
+.lang select{font:inherit;font-size:16px;font-weight:700;color:#2e2622;background:#ffd13b;border:2px solid #2e2622;border-radius:99px;padding:6px 14px;cursor:pointer}
 </style>
 </head>
 <body>
 <header>
-  <div class="lang">
-    <button type="button" data-set="en" aria-pressed="true">English</button>
-    <button type="button" data-set="es" aria-pressed="false">Español</button>
-  </div>
+  <div class="lang"><select id="lang" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="pt-BR">Português (Brasil)</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="id">Bahasa Indonesia</option><option value="it">Italiano</option><option value="tr">Türkçe</option></select></div>
   <h1>Pocket Raccoon Games</h1>
-  <p class="en">Small games with big curiosity.</p>
-  <p class="es" lang="es">Juegos pequeños con mucha curiosidad.</p>
+  <p data-t="tag">Small games with big curiosity.</p>
   <img src="mapache.png" alt="Pocket Raccoon Games">
 </header>
 <main>
@@ -75,79 +69,253 @@ footer{text-align:center;padding:0 20px 40px;font-size:16px}
         <img src="icono_512.png" alt="Deduxo" onerror="this.remove()">
         <h2>Deduxo</h2>
       </div>
-      <div class="en">
-        <p>A logic puzzle game about solving mysteries. Read the clues, place every suspect on the board and find out who did it. Every case has one single solution, so you never need to guess.</p>
-        <ul>
-          <li>240 cases</li><li>6 places</li><li>A new case every day</li>
-          <li>4 difficulty levels</li><li>Works offline</li><li>8 languages</li>
-        </ul>
-        <span class="soon">Coming soon to Google Play</span>
-      </div>
-      <div class="es" lang="es">
-        <p>Un juego de lógica para resolver misterios. Lee las pistas, coloca a cada sospechoso en el tablero y descubre quién fue. Cada caso tiene una única solución, así que nunca hace falta adivinar.</p>
-        <ul>
-          <li>240 casos</li><li>6 lugares</li><li>Un caso nuevo cada día</li>
-          <li>4 dificultades</li><li>Sin conexión</li><li>8 idiomas</li>
-        </ul>
-        <span class="soon">Próximamente en Google Play</span>
-      </div>
-
-      <div class="shots en">
-        <img src="captura1_en.png" alt="Deduxo home screen" onerror="this.remove()">
-        <img src="captura2_en.png" alt="A Deduxo case in progress" onerror="this.remove()">
-        <img src="captura3_en.png" alt="The daily case calendar" onerror="this.remove()">
-      </div>
-      <div class="shots es" lang="es">
-        <img src="captura1_es.png" alt="Portada de Deduxo" onerror="this.remove()">
-        <img src="captura2_es.png" alt="Un caso de Deduxo a medias" onerror="this.remove()">
-        <img src="captura3_es.png" alt="Calendario del caso del día" onerror="this.remove()">
+      <p data-t="desc">A logic puzzle game about solving mysteries. Read the clues, place every suspect on the board and find out who did it. Every case has one single solution, so you never need to guess.</p>
+      <ul><li data-t="cases">240 cases</li><li data-t="places">6 places</li><li data-t="daily">A new case every day</li><li data-t="levels">4 difficulty levels</li><li data-t="offline">Works offline</li><li data-t="langs">8 languages</li></ul>
+      <span data-t="soon" class="soon">Coming soon to Google Play</span>
+      <div class="shots">
+        <img data-shot="1" src="captura1_en.png" alt="Deduxo">
+        <img data-shot="2" src="captura2_en.png" alt="Deduxo">
+        <img data-shot="3" src="captura3_en.png" alt="Deduxo">
       </div>
     </section>
     <section class="faq">
-      <div class="en">
-        <h2>Frequently asked questions</h2>
-        <details><summary>Is it free?</summary><p>Yes, Deduxo is free.</p></details>
-        <details><summary>Which languages is it in?</summary><p>English, French, German, Indonesian, Italian, Portuguese (Brazil), Spanish and Turkish.</p></details>
-        <details><summary>Do I need to create an account?</summary><p>No, you don’t need an account.</p></details>
-        <details><summary>Are there achievements?</summary><p>Yes, and you also earn experience as you solve cases.</p></details>
-        <details><summary>Can I suggest ideas?</summary><p>Of course! Send your ideas for cases, places or characters to <a href="mailto:pocketraccoongames@gmail.com">pocketraccoongames@gmail.com</a>.</p></details>
-      </div>
-      <div class="es" lang="es">
-        <h2>Preguntas frecuentes</h2>
-        <details><summary>¿Es gratis?</summary><p>Sí, Deduxo es gratis.</p></details>
-        <details><summary>¿En qué idiomas está?</summary><p>Alemán, español, francés, indonesio, inglés, italiano, portugués (Brasil) y turco.</p></details>
-        <details><summary>¿Necesito crear una cuenta?</summary><p>No, no hace falta ninguna cuenta.</p></details>
-        <details><summary>¿Hay logros?</summary><p>Sí, y además ganas experiencia a medida que resuelves casos.</p></details>
-        <details><summary>¿Puedo proponer ideas?</summary><p>¡Claro! Envíanos tus ideas de casos, lugares o personajes a <a href="mailto:pocketraccoongames@gmail.com">pocketraccoongames@gmail.com</a>.</p></details>
-      </div>
+      <h2 data-t="faq">Frequently asked questions</h2>
+      <details><summary data-t="q1">Is it free?</summary><p data-t="a1">Yes, Deduxo is free.</p></details>
+      <details><summary data-t="q2">Which languages is it in?</summary><p data-t="a2">English, French, German, Indonesian, Italian, Portuguese (Brazil), Spanish and Turkish.</p></details>
+      <details><summary data-t="q3">Do I need to create an account?</summary><p data-t="a3">No, you don’t need an account.</p></details>
+      <details><summary data-t="q4">Are there achievements?</summary><p data-t="a4">Yes, and you also earn experience as you solve cases.</p></details>
+      <details><summary data-t="q5">Can I suggest ideas?</summary><p data-t="a5">Of course! Send your ideas for cases, places or characters to <a href="mailto:pocketraccoongames@gmail.com">pocketraccoongames@gmail.com</a>.</p></details>
     </section>
     <section class="contact">
-      <h2 class="en">Say hello</h2>
-      <h2 class="es" lang="es">Escríbenos</h2>
-      <p class="en">We are a tiny independent studio. Write to us at <a href="mailto:pocketraccoongames@gmail.com">pocketraccoongames@gmail.com</a></p>
-      <p class="es" lang="es">Somos un pequeño estudio independiente. Escríbenos a <a href="mailto:pocketraccoongames@gmail.com">pocketraccoongames@gmail.com</a></p>
+      <h2 data-t="hello">Say hello</h2>
+      <p data-t="write">We are a tiny independent studio. Write to us at <a href="mailto:pocketraccoongames@gmail.com">pocketraccoongames@gmail.com</a></p>
     </section>
   </div>
 </main>
 <footer>
-  <a href="privacy.html"><span class="en">Privacy policy</span><span class="es" lang="es">Política de privacidad</span></a>
+  <a data-t="privacy" href="privacy.html">Privacy policy</a>
   · © 2026 Pocket Raccoon Games
 </footer>
 <script>
-var root = document.documentElement;
+var T = {
+ "en": {
+  "tag": "Small games with big curiosity.",
+  "desc": "A logic puzzle game about solving mysteries. Read the clues, place every suspect on the board and find out who did it. Every case has one single solution, so you never need to guess.",
+  "cases": "240 cases",
+  "places": "6 places",
+  "daily": "A new case every day",
+  "levels": "4 difficulty levels",
+  "offline": "Works offline",
+  "langs": "8 languages",
+  "soon": "Coming soon to Google Play",
+  "faq": "Frequently asked questions",
+  "q1": "Is it free?",
+  "a1": "Yes, Deduxo is free.",
+  "q2": "Which languages is it in?",
+  "a2": "English, French, German, Indonesian, Italian, Portuguese (Brazil), Spanish and Turkish.",
+  "q3": "Do I need to create an account?",
+  "a3": "No, you don’t need an account.",
+  "q4": "Are there achievements?",
+  "a4": "Yes, and you also earn experience as you solve cases.",
+  "q5": "Can I suggest ideas?",
+  "a5": "Of course! Send your ideas for cases, places or characters to <a href=\"mailto:pocketraccoongames@gmail.com\">pocketraccoongames@gmail.com</a>.",
+  "hello": "Say hello",
+  "write": "We are a tiny independent studio. Write to us at <a href=\"mailto:pocketraccoongames@gmail.com\">pocketraccoongames@gmail.com</a>",
+  "privacy": "Privacy policy"
+ },
+ "es": {
+  "tag": "Juegos pequeños con mucha curiosidad.",
+  "desc": "Un juego de lógica para resolver misterios. Lee las pistas, coloca a cada sospechoso en el tablero y descubre quién fue. Cada caso tiene una única solución, así que nunca hace falta adivinar.",
+  "cases": "240 casos",
+  "places": "6 lugares",
+  "daily": "Un caso nuevo cada día",
+  "levels": "4 dificultades",
+  "offline": "Sin conexión",
+  "langs": "8 idiomas",
+  "soon": "Próximamente en Google Play",
+  "faq": "Preguntas frecuentes",
+  "q1": "¿Es gratis?",
+  "a1": "Sí, Deduxo es gratis.",
+  "q2": "¿En qué idiomas está?",
+  "a2": "Alemán, español, francés, indonesio, inglés, italiano, portugués (Brasil) y turco.",
+  "q3": "¿Necesito crear una cuenta?",
+  "a3": "No, no hace falta ninguna cuenta.",
+  "q4": "¿Hay logros?",
+  "a4": "Sí, y además ganas experiencia a medida que resuelves casos.",
+  "q5": "¿Puedo proponer ideas?",
+  "a5": "¡Claro! Envíanos tus ideas de casos, lugares o personajes a <a href=\"mailto:pocketraccoongames@gmail.com\">pocketraccoongames@gmail.com</a>.",
+  "hello": "Escríbenos",
+  "write": "Somos un pequeño estudio independiente. Escríbenos a <a href=\"mailto:pocketraccoongames@gmail.com\">pocketraccoongames@gmail.com</a>",
+  "privacy": "Política de privacidad"
+ },
+ "pt-BR": {
+  "tag": "Jogos pequenos com muita curiosidade.",
+  "desc": "Um jogo de lógica para resolver mistérios. Leia as pistas, coloque cada suspeito no tabuleiro e descubra quem foi. Cada caso tem uma única solução, então você nunca precisa adivinhar.",
+  "cases": "240 casos",
+  "places": "6 lugares",
+  "daily": "Um caso novo por dia",
+  "levels": "4 níveis de dificuldade",
+  "offline": "Funciona offline",
+  "langs": "8 idiomas",
+  "soon": "Em breve no Google Play",
+  "faq": "Perguntas frequentes",
+  "q1": "É grátis?",
+  "a1": "Sim, Deduxo é grátis.",
+  "q2": "Em quais idiomas está disponível?",
+  "a2": "Alemão, espanhol, francês, indonésio, inglês, italiano, português (Brasil) e turco.",
+  "q3": "Preciso criar uma conta?",
+  "a3": "Não, não precisa de conta.",
+  "q4": "Há conquistas?",
+  "a4": "Sim, e você também ganha experiência ao resolver casos.",
+  "q5": "Posso sugerir ideias?",
+  "a5": "Claro! Envie suas ideias de casos, lugares ou personagens para <a href=\"mailto:pocketraccoongames@gmail.com\">pocketraccoongames@gmail.com</a>.",
+  "hello": "Fale com a gente",
+  "write": "Somos um pequeno estúdio independente. Escreva para <a href=\"mailto:pocketraccoongames@gmail.com\">pocketraccoongames@gmail.com</a>",
+  "privacy": "Política de privacidade"
+ },
+ "de": {
+  "tag": "Kleine Spiele mit großer Neugier.",
+  "desc": "Ein Logikspiel, in dem du Rätselfälle löst. Lies die Hinweise, setze alle Verdächtigen auf das Spielfeld und finde heraus, wer es war. Jeder Fall hat genau eine Lösung, du musst also nie raten.",
+  "cases": "240 Fälle",
+  "places": "6 Orte",
+  "daily": "Jeden Tag ein neuer Fall",
+  "levels": "4 Schwierigkeitsstufen",
+  "offline": "Offline spielbar",
+  "langs": "8 Sprachen",
+  "soon": "Bald bei Google Play",
+  "faq": "Häufige Fragen",
+  "q1": "Ist es kostenlos?",
+  "a1": "Ja, Deduxo ist kostenlos.",
+  "q2": "In welchen Sprachen gibt es das Spiel?",
+  "a2": "Deutsch, Englisch, Französisch, Indonesisch, Italienisch, Portugiesisch (Brasilien), Spanisch und Türkisch.",
+  "q3": "Muss ich ein Konto erstellen?",
+  "a3": "Nein, du brauchst kein Konto.",
+  "q4": "Gibt es Erfolge?",
+  "a4": "Ja, und beim Lösen der Fälle sammelst du auch Erfahrung.",
+  "q5": "Kann ich Ideen vorschlagen?",
+  "a5": "Na klar! Schick deine Ideen für Fälle, Orte oder Figuren an <a href=\"mailto:pocketraccoongames@gmail.com\">pocketraccoongames@gmail.com</a>.",
+  "hello": "Schreib uns",
+  "write": "Wir sind ein kleines unabhängiges Studio. Schreib uns an <a href=\"mailto:pocketraccoongames@gmail.com\">pocketraccoongames@gmail.com</a>",
+  "privacy": "Datenschutzerklärung"
+ },
+ "fr": {
+  "tag": "De petits jeux pleins de curiosité.",
+  "desc": "Un jeu de logique pour résoudre des mystères. Lisez les indices, placez chaque suspect sur la grille et découvrez qui a fait le coup. Chaque enquête a une seule solution : inutile de deviner.",
+  "cases": "240 enquêtes",
+  "places": "6 lieux",
+  "daily": "Une nouvelle enquête chaque jour",
+  "levels": "4 niveaux de difficulté",
+  "offline": "Jouable hors ligne",
+  "langs": "8 langues",
+  "soon": "Bientôt sur Google Play",
+  "faq": "Questions fréquentes",
+  "q1": "Est-ce gratuit ?",
+  "a1": "Oui, Deduxo est gratuit.",
+  "q2": "Dans quelles langues est-il disponible ?",
+  "a2": "Allemand, anglais, espagnol, français, indonésien, italien, portugais (Brésil) et turc.",
+  "q3": "Faut-il créer un compte ?",
+  "a3": "Non, aucun compte n’est nécessaire.",
+  "q4": "Y a-t-il des succès ?",
+  "a4": "Oui, et vous gagnez aussi de l’expérience en résolvant les enquêtes.",
+  "q5": "Puis-je proposer des idées ?",
+  "a5": "Bien sûr ! Envoyez vos idées d’enquêtes, de lieux ou de personnages à <a href=\"mailto:pocketraccoongames@gmail.com\">pocketraccoongames@gmail.com</a>.",
+  "hello": "Écrivez-nous",
+  "write": "Nous sommes un petit studio indépendant. Écrivez-nous à <a href=\"mailto:pocketraccoongames@gmail.com\">pocketraccoongames@gmail.com</a>",
+  "privacy": "Politique de confidentialité"
+ },
+ "id": {
+  "tag": "Permainan kecil dengan rasa ingin tahu besar.",
+  "desc": "Permainan logika untuk memecahkan misteri. Baca petunjuk, tempatkan setiap tersangka di papan, dan temukan pelakunya. Setiap kasus hanya punya satu solusi, jadi Anda tidak perlu menebak.",
+  "cases": "240 kasus",
+  "places": "6 lokasi",
+  "daily": "Kasus baru setiap hari",
+  "levels": "4 tingkat kesulitan",
+  "offline": "Bisa dimainkan offline",
+  "langs": "8 bahasa",
+  "soon": "Segera hadir di Google Play",
+  "faq": "Pertanyaan umum",
+  "q1": "Apakah gratis?",
+  "a1": "Ya, Deduxo gratis.",
+  "q2": "Tersedia dalam bahasa apa saja?",
+  "a2": "Indonesia, Inggris, Italia, Jerman, Portugis (Brasil), Prancis, Spanyol, dan Turki.",
+  "q3": "Apakah perlu membuat akun?",
+  "a3": "Tidak, Anda tidak perlu akun.",
+  "q4": "Apakah ada pencapaian?",
+  "a4": "Ya, dan Anda juga mendapat pengalaman saat memecahkan kasus.",
+  "q5": "Bolehkah saya memberi ide?",
+  "a5": "Tentu! Kirim ide kasus, lokasi, atau karakter ke <a href=\"mailto:pocketraccoongames@gmail.com\">pocketraccoongames@gmail.com</a>.",
+  "hello": "Sapa kami",
+  "write": "Kami studio independen kecil. Tulis kepada kami di <a href=\"mailto:pocketraccoongames@gmail.com\">pocketraccoongames@gmail.com</a>",
+  "privacy": "Kebijakan privasi"
+ },
+ "it": {
+  "tag": "Piccoli giochi con grande curiosità.",
+  "desc": "Un gioco di logica per risolvere misteri. Leggi gli indizi, posiziona ogni sospettato sulla griglia e scopri chi è stato. Ogni caso ha una sola soluzione, quindi non devi mai tirare a indovinare.",
+  "cases": "240 casi",
+  "places": "6 luoghi",
+  "daily": "Un nuovo caso ogni giorno",
+  "levels": "4 livelli di difficoltà",
+  "offline": "Funziona offline",
+  "langs": "8 lingue",
+  "soon": "Presto su Google Play",
+  "faq": "Domande frequenti",
+  "q1": "È gratis?",
+  "a1": "Sì, Deduxo è gratis.",
+  "q2": "In quali lingue è disponibile?",
+  "a2": "Francese, indonesiano, inglese, italiano, portoghese (Brasile), spagnolo, tedesco e turco.",
+  "q3": "Devo creare un account?",
+  "a3": "No, non serve alcun account.",
+  "q4": "Ci sono obiettivi?",
+  "a4": "Sì, e risolvendo i casi guadagni anche esperienza.",
+  "q5": "Posso proporre idee?",
+  "a5": "Certo! Invia le tue idee per casi, luoghi o personaggi a <a href=\"mailto:pocketraccoongames@gmail.com\">pocketraccoongames@gmail.com</a>.",
+  "hello": "Scrivici",
+  "write": "Siamo un piccolo studio indipendente. Scrivici a <a href=\"mailto:pocketraccoongames@gmail.com\">pocketraccoongames@gmail.com</a>",
+  "privacy": "Informativa sulla privacy"
+ },
+ "tr": {
+  "tag": "Büyük merak uyandıran küçük oyunlar.",
+  "desc": "Gizemleri çözdüğünüz bir mantık oyunu. İpuçlarını okuyun, her şüpheliyi tahtaya yerleştirin ve suçluyu bulun. Her vakanın tek bir çözümü vardır, tahmin yürütmeniz gerekmez.",
+  "cases": "240 vaka",
+  "places": "6 mekân",
+  "daily": "Her gün yeni bir vaka",
+  "levels": "4 zorluk seviyesi",
+  "offline": "Çevrimdışı oynanır",
+  "langs": "8 dil",
+  "soon": "Yakında Google Play’de",
+  "faq": "Sık sorulan sorular",
+  "q1": "Ücretsiz mi?",
+  "a1": "Evet, Deduxo ücretsiz.",
+  "q2": "Hangi dillerde oynanabiliyor?",
+  "a2": "Almanca, Endonezce, Fransızca, İngilizce, İspanyolca, İtalyanca, Portekizce (Brezilya) ve Türkçe.",
+  "q3": "Hesap oluşturmam gerekiyor mu?",
+  "a3": "Hayır, hesap gerekmez.",
+  "q4": "Başarımlar var mı?",
+  "a4": "Evet, ayrıca vaka çözdükçe deneyim kazanırsınız.",
+  "q5": "Fikir önerebilir miyim?",
+  "a5": "Elbette! Vaka, mekân veya karakter fikirlerinizi şu adrese gönderin: <a href=\"mailto:pocketraccoongames@gmail.com\">pocketraccoongames@gmail.com</a>",
+  "hello": "Bize yazın",
+  "write": "Küçük, bağımsız bir stüdyoyuz. Bize şu adresten yazın: <a href=\"mailto:pocketraccoongames@gmail.com\">pocketraccoongames@gmail.com</a>",
+  "privacy": "Gizlilik politikası"
+ }
+};
+var select = document.getElementById("lang");
 function setLang(code) {
-  root.lang = code;
-  root.dataset.lang = code;
-  document.querySelectorAll("[data-set]").forEach(function (b) {
-    b.setAttribute("aria-pressed", String(b.dataset.set === code));
+  if (!T[code]) code = "en";
+  document.documentElement.lang = code;
+  select.value = code;
+  document.querySelectorAll("[data-t]").forEach(function (el) {
+    el.innerHTML = T[code][el.dataset.t];
+  });
+  document.querySelectorAll("[data-shot]").forEach(function (img) {
+    img.src = "captura" + img.dataset.shot + "_" + (code === "es" ? "es" : "en") + ".png";
   });
   try { localStorage.setItem("lang", code); } catch (e) {}
 }
-document.querySelectorAll("[data-set]").forEach(function (b) {
-  b.addEventListener("click", function () { setLang(b.dataset.set); });
-});
-try { if (localStorage.getItem("lang") === "es") setLang("es"); } catch (e) {}
-
+select.addEventListener("change", function () { setLang(select.value); });
+var saved = "en";
+try { saved = localStorage.getItem("lang") || "en"; } catch (e) {}
+setLang(saved);
 </script>
 </body>
 </html>
