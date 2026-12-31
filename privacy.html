@@ -22,7 +22,7 @@ a:focus-visible,select:focus-visible{outline:3px solid #c93a31;outline-offset:3p
 </head>
 <body>
 <nav>
-  <a id="home" href="index.html">← Home</a>
+  <a id="home" href="index.html">Home</a>
   <select id="lang" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="pt-BR">Português (Brasil)</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="id">Bahasa Indonesia</option><option value="it">Italiano</option><option value="tr">Türkçe</option></select>
 </nav>
 
@@ -226,7 +226,7 @@ function show(code) {
   pen.font = st.fontWeight + " " + st.fontSize + " " + st.fontFamily;
   select.style.width = Math.ceil(pen.measureText(select.options[select.selectedIndex].text).width) + 60 + "px";
   var home = {en:"Home",es:"Inicio","pt-BR":"Início",de:"Startseite",fr:"Accueil",id:"Beranda",it:"Home",tr:"Ana sayfa"};
-  document.getElementById("home").textContent = "← " + home[code];
+  document.getElementById("home").textContent = home[code];
   document.querySelectorAll("[data-l]").forEach(function (a) {
     a.hidden = a.dataset.l !== code;
     if (!a.hidden) document.title = a.querySelector("h1").textContent;
