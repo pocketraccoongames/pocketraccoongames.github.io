@@ -22,7 +22,7 @@ a:focus-visible,select:focus-visible{outline:3px solid #c93a31;outline-offset:3p
 </head>
 <body>
 <nav>
-  <a id="home" href="index.html">Home</a>
+  <a id="home" href="./">Home</a>
   <select id="lang" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="pt-BR">Português (Brasil)</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="id">Bahasa Indonesia</option><option value="it">Italiano</option><option value="tr">Türkçe</option></select>
 </nav>
 
@@ -238,7 +238,7 @@ select.addEventListener("change", function () {
 });
 var wanted = new URLSearchParams(location.search).get("lang");
 try { wanted = wanted || localStorage.getItem("lang"); } catch (e) {}
-show(match(wanted));
+show(match(wanted || navigator.language));
 </script>
 </body>
 </html>
