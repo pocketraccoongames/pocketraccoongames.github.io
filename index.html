@@ -313,7 +313,7 @@ function setLang(code) {
     el.innerHTML = T[code][el.dataset.t];
   });
   document.querySelectorAll("[data-shot]").forEach(function (img) {
-    img.src = "captura" + img.dataset.shot + "_" + (code === "es" ? "es" : "en") + ".png";
+    img.src = "captura" + img.dataset.shot + "_" + code.slice(0, 2) + ".png";
   });
 }
 select.addEventListener("change", function () {
